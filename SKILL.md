@@ -1,13 +1,13 @@
 ---
 name: simulation-doc-writer
-description: Write, revise, or review Chinese documentation for communication simulation programs. Use when Codex needs to produce a 仿真程序说明文档, simulation program manual, model description, experiment/reproduction guide, code-to-paper comparison, or technical report for wireless, optical, satellite, radar, modulation/coding, channel modeling, link-level, system-level, MATLAB/Python/C++ communication simulation code. For MATLAB simulation folders, document every .m file and every function in each .m file, map paper algorithms to their corresponding implementation functions, and identify which code files define the simulation environment.
+description: Write, revise, or review Chinese Markdown documentation for communication simulation programs. Use when Codex needs to produce a Markdown (.md) 仿真程序说明文档, simulation program manual, model description, experiment/reproduction guide, code-to-paper comparison, or technical report for wireless, optical, satellite, radar, modulation/coding, channel modeling, link-level, system-level, MATLAB/Python/C++ communication simulation code. For MATLAB simulation folders, document every .m file and every function in each .m file, map paper algorithms to their corresponding implementation functions, and identify which code files define the simulation environment.
 ---
 
 # Simulation Doc Writer
 
 ## Overview
 
-Use this skill to write Chinese documentation for communication simulation programs with enough technical detail for readers to understand, run, verify, and extend the simulation.
+Use this skill to write Chinese Markdown (`.md`) documentation for communication simulation programs with enough technical detail for readers to understand, run, verify, and extend the simulation.
 
 Prefer a professional engineering style: precise, traceable, concise, and reproducible. Explain the simulation purpose, model assumptions, signal chain, parameters, input/output data, experiment design, result interpretation, and known limitations.
 
@@ -22,9 +22,10 @@ Prefer a professional engineering style: precise, traceable, concise, and reprod
 7. For each `.m` file, document every function it defines, including local/subfunctions inside the file. State the function purpose, inputs, outputs, calling relationship, and role in the simulation.
 8. When a paper is provided, map each named paper algorithm, model, benchmark, metric, and simulation setup to concrete code files and function names. If no matching implementation is found, mark it as "未找到明确对应实现" and explain the evidence.
 9. Explicitly identify simulation-environment files: main entry scripts, parameter/configuration locations, channel/model construction files, codebook/data generation files, metric/statistics files, plotting files, and saved-data dependencies.
-10. Put generated code, generated documentation, and related output files in the folder containing the user-provided paper. If there is no paper path, the paper path cannot be resolved, or the folder does not exist, ask the user where to save the outputs before creating files.
-11. Include runnable commands, parameter tables, and result file descriptions when the codebase provides them.
-12. End with verification and reproduction guidance: environment, command sequence, expected outputs, and common failure cases.
+10. Generate the program description document as a Markdown file with a `.md` extension. Do not use `.txt`, `.docx`, `.pdf`, or other formats unless the user explicitly requests an additional export.
+11. Put generated code, generated Markdown documentation, and related output files in the folder containing the user-provided paper. If there is no paper path, the paper path cannot be resolved, or the folder does not exist, ask the user where to save the outputs before creating files.
+12. Include runnable commands, parameter tables, and result file descriptions when the codebase provides them.
+13. End with verification and reproduction guidance: environment, command sequence, expected outputs, and common failure cases.
 
 ## Document Quality Rules
 
@@ -42,3 +43,11 @@ Prefer a professional engineering style: precise, traceable, concise, and reprod
 ## Reference
 
 Read `references/communication-simulation-doc-template.md` when drafting or reviewing a full document, choosing section order, or creating tables/checklists.
+
+## Self-Evolution Mechanism
+
+After each execution of this Skill:
+
+1. Evaluate whether the output achieved the intended goal: **pass / fail**.
+2. If it fails, reflect on the cause of failure and append a “failure case + improvement suggestion” to `diary/YYYY-MM-DD.md`.
+3. If a certain improvement suggestion is repeatedly mentioned in the most recent three executions, refine it into a formal rule and submit a PR to modify this `SKILL.md`.
